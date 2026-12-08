@@ -310,17 +310,16 @@
               </svg></span>
           </div>
           <form id="contact-form" enctype="multipart/form-data" accept-charset="UTF-8">
-            
             <div class="field-grid">
               <div class="form-field"><label for="fullname">نام و نام خانوادگی <span>*</span></label><input
-                  id="fullname" name="fi-fullname" type="text" autocomplete="name" maxlength="100"
+                  id="fi-fullname" name="fi-fullname" type="text" autocomplete="name" maxlength="100"
                   placeholder="مثلاً علی رضایی" required /></div>
-              <div class="form-field"><label for="mobile">شماره موبایل <span>*</span></label><input id="mobile"
+              <div class="form-field"><label for="mobile">شماره موبایل <span>*</span></label><input id="fi-mobile"
                   name="fi-mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr"
                   placeholder="0912 123 4567" required /></div>
             </div>
             <div class="form-field"><label for="service">خدمت موردنظر <span>*</span></label>
-              <div class="select-wrap"><select id="service" name="fi-service" required>
+              <div class="select-wrap"><select id="fi-service" name="fi-service" required>
                   <option value="" selected disabled>یک خدمت را انتخاب کنید</option>
                   <option value="ثبت شرکت">ثبت شرکت</option>
                   <option value="ثبت برند و علامت تجاری">ثبت برند و علامت تجاری</option>
@@ -335,10 +334,10 @@
             </div>
             <div class="field-grid">
               <div class="form-field"><label for="city">شهر <span class="optional">(اختیاری)</span></label><input
-                  id="city" name="fi-city" type="text" maxlength="80" placeholder="مثلاً تهران" /></div>
+                  id="fi-city" name="fi-city" type="text" maxlength="80" placeholder="مثلاً تهران" /></div>
               <div class="form-field"><label for="preferred_time">زمان مناسب تماس <span
                     class="optional">(اختیاری)</span></label>
-                <div class="select-wrap"><select id="preferred_time" name="fi-preferred_time">
+                <div class="select-wrap"><select id="fi-preferred_time" name="fi-preferred_time">
                     <option value="">بدون ترجیح</option>
                     <option value="صبح">صبح</option>
                     <option value="ظهر تا عصر">ظهر تا عصر</option>
@@ -349,12 +348,12 @@
               </div>
             </div>
             <div class="form-field"><label for="message">توضیحات بیشتر <span
-                  class="optional">(اختیاری)</span></label><textarea id="message" name="fi-message" rows="3"
+                  class="optional">(اختیاری)</span></label><textarea id="fi-message" name="fi-message" rows="3"
                 maxlength="2000"
                 placeholder="اگر شرایط خاصی دارید یا سؤال مشخصی در ذهن شماست، اینجا بنویسید..."></textarea></div>
             <div class="trap-field" aria-hidden="true"><label for="company_website">آدرس وب‌سایت</label><input
-                type="text" id="company_website" name="fi-honey" tabindex="-1" autocomplete="off" /></div>
-            <label class="privacy-agreement"><input type="checkbox" id="consent" name="fi-consent" required /><span>با ثبت
+                type="text" id="fi-company_website" name="fi-honey" tabindex="-1" autocomplete="off" /></div>
+            <label class="privacy-agreement"><input type="checkbox" id="fi-consent" name="fi-consent" required /><span>با ثبت
                 این درخواست، با ارسال اطلاعات واردشده از طریق سرویس فرم و استفاده از آن برای پیگیری و تماس از طرف اطلس
                 موافقم و <a href="privacy.html" target="_blank" rel="noopener">توضیحات حریم خصوصی</a> را مطالعه
                 کرده‌ام.</span></label>

@@ -101,7 +101,7 @@
     submit.disabled = true;
     submit.textContent = 'در حال ارسال درخواست…';
     try {
-      const response = await fetch('https://formsubmit.co/ajax/info@atlassabt.com', {
+      const response = await fetch('https://forminit.com/f/xfsfy7g1pnm', {
         method: 'POST',
         mode: 'cors',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

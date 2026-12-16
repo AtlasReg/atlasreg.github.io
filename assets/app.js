@@ -85,7 +85,7 @@
 //     // The visitor's information is sent only to the configured external form processor.
 //     // No fake local database /admin or SMTP password is used in GitHub Pages.
 //     const payload = {
-//       'نام و نام خانوادگی': fullname,
+//       'نام و نام خانوادگی': name,
 //       'شماره موبایل': mobile,
 //       'خدمت موردنظر': service,
 //       'شهر': document.querySelector('#city').value.trim() || 'ثبت نشده',

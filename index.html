@@ -19,7 +19,6 @@
     rel="stylesheet" />
   <link rel="icon" href="assets/favicon.png" type="image/png" />
   <link rel="stylesheet" href="assets/style.css" />
-  <script src="assets/app.js" defer></script>
   <script src="https://forminit.com/sdk/v1/forminit.js"></script>
 
 </head>
@@ -309,17 +308,17 @@
                 <use href="assets/icons.svg#file-pen"></use>
               </svg></span>
           </div>
-          <form id="contact-form" enctype="multipart/form-data" accept-charset="UTF-8">
+          <form id="contact-form" method="post" action="https://forminit.com/f/xfsfy7g1pnm" enctype="multipart/form-data" accept-charset="UTF-8">
             <div class="field-grid">
               <div class="form-field"><label for="fullname">نام و نام خانوادگی <span>*</span></label><input
-                  id="fi-fullname" name="fi-fullname" type="text" autocomplete="name" maxlength="100"
+                  id="fullname" name="fi-text-fullname" type="text" autocomplete="name" maxlength="100"
                   placeholder="مثلاً علی رضایی" required /></div>
-              <div class="form-field"><label for="mobile">شماره موبایل <span>*</span></label><input id="fi-mobile"
-                  name="fi-mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr"
+              <div class="form-field"><label for="mobile">شماره تماس با پیش‌شماره <span>*</span></label><input id="mobile"
+                  name="fi-phone-mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" dir="ltr"
                   placeholder="0912 123 4567" required /></div>
             </div>
             <div class="form-field"><label for="service">خدمت موردنظر <span>*</span></label>
-              <div class="select-wrap"><select id="fi-service" name="fi-service" required>
+              <div class="select-wrap"><select id="service" name="fi-select-service" required>
                   <option value="" selected disabled>یک خدمت را انتخاب کنید</option>
                   <option value="ثبت شرکت">ثبت شرکت</option>
                   <option value="ثبت برند و علامت تجاری">ثبت برند و علامت تجاری</option>
@@ -334,10 +333,10 @@
             </div>
             <div class="field-grid">
               <div class="form-field"><label for="city">شهر <span class="optional">(اختیاری)</span></label><input
-                  id="fi-city" name="fi-city" type="text" maxlength="80" placeholder="مثلاً تهران" /></div>
+                  id="city" name="fi-text-city" type="text" maxlength="80" placeholder="مثلاً تهران" /></div>
               <div class="form-field"><label for="preferred_time">زمان مناسب تماس <span
                     class="optional">(اختیاری)</span></label>
-                <div class="select-wrap"><select id="fi-preferred_time" name="fi-preferred_time">
+                <div class="select-wrap"><select id="preferred_time" name="fi-select-preferred_time">
                     <option value="">بدون ترجیح</option>
                     <option value="صبح">صبح</option>
                     <option value="ظهر تا عصر">ظهر تا عصر</option>
@@ -348,14 +347,14 @@
               </div>
             </div>
             <div class="form-field"><label for="message">توضیحات بیشتر <span
-                  class="optional">(اختیاری)</span></label><textarea id="fi-message" name="fi-message" rows="3"
+                  class="optional">(اختیاری)</span></label><textarea id="message" name="fi-text-message" rows="3"
                 maxlength="2000"
                 placeholder="اگر شرایط خاصی دارید یا سؤال مشخصی در ذهن شماست، اینجا بنویسید..."></textarea></div>
             <div class="trap-field" aria-hidden="true"><label for="company_website">آدرس وب‌سایت</label><input
-                type="text" id="fi-company_website" name="fi-honey" tabindex="-1" autocomplete="off" /></div>
-            <label class="privacy-agreement"><input type="checkbox" id="fi-consent" name="fi-consent" required /><span>با ثبت
+                type="text" id="company_website" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+            <label class="privacy-agreement"><input type="checkbox" id="consent" name="fi-checkbox-consent" value="yes" required /><span>با ثبت
                 این درخواست، با ارسال اطلاعات واردشده از طریق سرویس فرم و استفاده از آن برای پیگیری و تماس از طرف اطلس
-                موافقم و <a href="privacy.html" name="fi-liconsent" target="_blank" rel="noopener">توضیحات حریم خصوصی</a> را مطالعه
+                موافقم و <a href="privacy.html" target="_blank" rel="noopener">توضیحات حریم خصوصی</a> را مطالعه
                 کرده‌ام.</span></label>
             <noscript>
               <p class="form-message" style="display:block" role="status">در مرورگر شما جاوااسکریپت غیرفعال است. فرم با
@@ -372,27 +371,7 @@
         </div>
       </div>
     </section>
-    <script>
-  const forminit = new Forminit();
-  const FORM_ID = "xfsfy7g1pnm";
 
-  document.getElementById("contact-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const formData = new FormData(e.target);
-    const { data, error } = await forminit.submit(FORM_ID, formData);
-
-    const status = document.getElementById("form-status");
-
-    if (error) {
-      status.textContent = error.message;
-      return;
-    }
-
-    status.textContent = "Message sent successfully!";
-    e.target.reset();
-  });
-</script>
 
     <section class="section faq-section" id="faq">
       <div class="container faq-grid">
@@ -583,6 +562,97 @@
         است.</span><span>اطلس یک مجموعه خصوصی خدمات ثبتی است و وابسته به مراجع دولتی نیست.</span><a
         href="privacy.html">حریم خصوصی</a></div>
   </footer>
+  <script>
+(() => {
+  'use strict';
+
+  const navButton = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('#primary-nav');
+  if (navButton && nav) {
+    navButton.addEventListener('click', () => {
+      const open = document.body.classList.toggle('nav-open');
+      navButton.setAttribute('aria-expanded', String(open));
+      navButton.setAttribute('aria-label', open ? 'بستن منو' : 'باز کردن منو');
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+      navButton.setAttribute('aria-expanded', 'false');
+    }));
+  }
+
+  const serviceSelect = document.querySelector('#service');
+  document.querySelectorAll('[data-service]').forEach(link => {
+    link.addEventListener('click', () => {
+      if (serviceSelect) serviceSelect.value = link.dataset.service;
+    });
+  });
+  try {
+    const fromUrl = new URLSearchParams(location.search).get('service');
+    if (fromUrl && serviceSelect && [...serviceSelect.options].some(item => item.value === fromUrl)) {
+      serviceSelect.value = fromUrl;
+    }
+  } catch (_) { /* Invalid query values are ignored. */ }
+
+  const year = document.querySelector('#current-year');
+  if (year) year.textContent = new Intl.DateTimeFormat('fa-IR', { year: 'numeric', timeZone: 'Asia/Tehran' }).format(new Date());
+
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const button = document.getElementById('submit-button');
+  const phone = document.getElementById('mobile');
+  const fullName = document.getElementById('fullname');
+  function show(text, ok = false) {
+    status.hidden = false;
+    status.style.display = 'block';
+    status.style.color = ok ? '#126444' : '#a12727';
+    status.textContent = text;
+  }
+  function normalizePhone(value) {
+    let v = value.replace(/[۰-۹٠-٩]/g, c => String(c.charCodeAt(0) & 15))
+                 .replace(/[\s()-]/g, '').replace(/^00/, '+');
+    if (/^0[1-9]\d{9}$/.test(v)) v = '+98' + v.slice(1);
+    if (/^98[1-9]\d{9}$/.test(v)) v = '+' + v;
+    if (/^9\d{9}$/.test(v)) v = '+98' + v;
+    return v;
+  }
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    if (!fullName.value.trim()) {
+      show('لطفاً نام و نام خانوادگی را وارد کنید.');
+      return fullName.focus();
+    }
+    const number = normalizePhone(phone.value);
+    if (!/^\+[1-9]\d{7,14}$/.test(number) ||
+        (number.startsWith('+98') && !/^\+98[1-9]\d{9}$/.test(number))) {
+      show('شماره تماس را با پیش‌شماره وارد کنید، مانند ۰۹۱۲۱۲۳۴۵۶۷ یا ۰۲۱۱۲۳۴۵۶۷۸.');
+      return phone.focus();
+    }
+    const body = new FormData(form);
+    body.set(phone.name, number);
+    body.set(fullName.name, fullName.value.trim());
+    const label = button.innerHTML;
+    button.disabled = true;
+    button.textContent = 'در حال ارسال…';
+    status.hidden = true;
+    status.style.display = 'none';
+    try {
+      const {error} = await new Forminit().submit('xfsfy7g1pnm', body);
+      if (error) {
+        show('درخواست ثبت نشد. ' + (error.message || 'لطفاً دوباره تلاش کنید.'));
+        return;
+      }
+      form.reset();
+      show('درخواست شما با موفقیت ثبت شد.', true);
+    } catch {
+      show('تأیید ارسال دریافت نشد. اتصال اینترنت را بررسی کنید.');
+    } finally {
+      button.disabled = false;
+      button.innerHTML = label;
+    }
+  });
+})();
+  </script>
 </body>
 
 </html>
